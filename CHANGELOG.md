@@ -1,0 +1,27 @@
+# Changelog
+
+## 0.1.4 - 2026-12-30
+
+- Thêm hỗ trợ Claude Code (`.claude-plugin/plugin.json`, marketplace
+  `.claude-plugin/marketplace.json`).
+- Thêm hỗ trợ GitHub Copilot (marketplace `.github/plugin/marketplace.json`,
+  plugin Agent Plugins 1.0 dùng chung).
+- Thêm hỗ trợ Antigravity/AGY (`.antigravity-plugin/plugin.json`).
+- Validator kiểm tra khớp name/version giữa mọi manifest và marketplace.
+
+## 0.1.3 - 2026-12-30
+
+- Thêm skill `qttc-setup` riêng cho onboarding sau khi cài.
+
+## 0.1.2 - 2026-12-30
+
+- Trỏ metadata và prompt cài đặt về org `phu-nam-hai-jsco`.
+
+## 0.1.1 - 2026-12-30
+
+- Thêm icon `logo` và `composerIcon`, hướng dẫn cài bằng một prompt.
+
+## 0.1.0 - 2026-12-30
+
+- Bảy skill đầu tiên: lên chủ đề, thuế, kế toán, quản trị tài chính, nhân sự,
+  kiểm chứng nguồn và xuất bản Joomla, kèm ba script thu thập/kiểm tra dữ liệu.

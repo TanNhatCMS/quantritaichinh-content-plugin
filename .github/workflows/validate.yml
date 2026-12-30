@@ -1,0 +1,27 @@
+name: Validate plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate plugin structure and manifests
+        run: python3 tests/validate_plugin.py
+      - name: Package plugin ZIP
+        run: python3 tests/package_plugin.py
+      - name: Upload plugin ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: quantritaichinh-content
+          path: dist/*.zip
