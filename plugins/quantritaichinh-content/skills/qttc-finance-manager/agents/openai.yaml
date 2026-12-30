@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quản trị tài chính SME"
+  short_description: "Dòng tiền, ngân sách, công nợ, giá thành"
+  default_prompt: "Viết bài quản trị dòng tiền cho doanh nghiệp nhỏ kèm bảng theo dõi và checklist."

@@ -1,6 +1,7 @@
 ---
 name: qttc-setup
 description: Thiết lập ban đầu sau khi cài plugin Quản Trị Tài Chính, giới thiệu các skill viết bài cho quantritaichinh.vn và chốt cách dùng đầu tiên. Dùng khi người dùng vừa cài plugin, chạy onboarding/setup, hỏi plugin này làm được gì, hoặc chưa biết bắt đầu viết bài từ đâu.
+license: MIT
 ---
 
 # Thiết lập plugin Quản Trị Tài Chính

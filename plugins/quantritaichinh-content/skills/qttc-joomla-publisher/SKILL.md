@@ -1,6 +1,8 @@
 ---
 name: qttc-joomla-publisher
 description: Chuẩn bị bài viết quantritaichinh.vn sẵn sàng đăng Joomla, gồm tiêu đề, slug, meta description, chuyên mục, thẻ, link nội bộ, ảnh đại diện, CTA, HTML sạch và kiểm tra trước đăng. Dùng khi người dùng yêu cầu xuất bản nháp để đăng, chuyển Markdown thành HTML Joomla, rà soát SEO biên tập hoặc kiểm tra bài đã viết.
+license: MIT
+compatibility: Script kiểm tra bản nháp cần Python 3; không có script vẫn kiểm tra thủ công theo checklist trong skill.
 ---
 
 # Chuẩn bị bài đăng Joomla

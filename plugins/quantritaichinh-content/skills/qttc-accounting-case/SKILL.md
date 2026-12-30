@@ -1,6 +1,7 @@
 ---
 name: qttc-accounting-case
 description: Viết bài tình huống hạch toán và chế độ kế toán cho quantritaichinh.vn, gồm chứng từ, tài khoản, bút toán, khóa sổ, báo cáo tài chính, kiểm kê, dự phòng, tài sản cố định và chuyển đổi chế độ kế toán. Dùng khi người dùng hỏi hạch toán thế nào, đưa một nghiệp vụ cụ thể, hoặc yêu cầu bài kế toán thực hành có ví dụ số và sai sót thường gặp.
+license: MIT
 ---
 
 # Viết bài tình huống kế toán

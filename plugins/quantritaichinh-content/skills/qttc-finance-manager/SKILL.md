@@ -1,6 +1,7 @@
 ---
 name: qttc-finance-manager
 description: Viết bài quản trị tài chính cho quantritaichinh.vn dành cho giám đốc SME và nhà thầu, gồm dòng tiền, ngân sách, điểm hòa vốn, công nợ, giá thành công trình, nghiệm thu, KPI tài chính và kiểm soát nội bộ. Dùng khi người dùng yêu cầu bài quản trị, mẫu bảng theo dõi, chỉ số điều hành hoặc tình huống tài chính doanh nghiệp không thuần túy là thuế/kế toán.
+license: MIT
 ---
 
 # Viết bài quản trị tài chính

@@ -131,6 +131,19 @@ def main() -> int:
             errors.append(f"Mô tả skill quá ngắn để kích hoạt đúng: {skill}")
         if len(text.splitlines()) > 500:
             errors.append(f"SKILL.md dài hơn 500 dòng: {skill}")
+        frontmatter = text.split("---", 2)[1]
+        if "\nlicense: MIT" not in frontmatter:
+            errors.append(f"Skill thiếu license MIT: {skill}")
+        if (PLUGIN / "skills" / skill / "scripts").exists() and "\ncompatibility:" not in frontmatter:
+            errors.append(f"Skill có script phải khai báo compatibility: {skill}")
+        agent_file = PLUGIN / "skills" / skill / "agents" / "openai.yaml"
+        if not agent_file.exists():
+            errors.append(f"Thiếu agents/openai.yaml: {skill}")
+        else:
+            agent_text = agent_file.read_text(encoding="utf-8")
+            for field in ["display_name:", "short_description:", "default_prompt:"]:
+                if field not in agent_text:
+                    errors.append(f"agents/openai.yaml thiếu {field} {skill}")
 
     required_files = [
         "assets/logo.png",

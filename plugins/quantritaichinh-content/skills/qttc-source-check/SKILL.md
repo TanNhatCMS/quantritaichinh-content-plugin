@@ -1,6 +1,8 @@
 ---
 name: qttc-source-check
 description: Thu thập, cào và kiểm chứng dữ liệu công khai cho bài viết quantritaichinh.vn từ văn bản pháp luật, cơ quan nhà nước và trang chính thức. Dùng khi người dùng yêu cầu tìm nguồn, cào data, tải văn bản, lập sổ nguồn, kiểm tra số hiệu văn bản/điều khoản/hạn nộp/mức phạt, hoặc rà soát một bản nháp trước khi đăng.
+license: MIT
+compatibility: Script tải nguồn cần Python 3 và quyền truy cập mạng tới trang công khai; không có script vẫn dùng được bằng công cụ duyệt web.
 ---
 
 # Thu thập và kiểm chứng nguồn

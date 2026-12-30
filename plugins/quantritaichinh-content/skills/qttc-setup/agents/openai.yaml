@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thiết lập Quản Trị Tài Chính"
+  short_description: "Giới thiệu plugin và chốt việc đầu tiên"
+  default_prompt: "Thiết lập plugin Quản Trị Tài Chính và đề xuất việc đầu tiên cho tôi."

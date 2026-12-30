@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiểm chứng nguồn"
+  short_description: "Thu thập dữ liệu công khai, đối chiếu văn bản gốc"
+  default_prompt: "Kiểm chứng căn cứ văn bản gốc cho chủ đề bài viết này trước khi viết."

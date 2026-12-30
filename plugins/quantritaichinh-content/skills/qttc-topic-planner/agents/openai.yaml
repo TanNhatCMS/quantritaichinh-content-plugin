@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lên chủ đề bài viết"
+  short_description: "Lịch chủ đề, tránh trùng bài đã đăng"
+  default_prompt: "Lên 8 chủ đề bài viết cho quantritaichinh.vn trong tháng tới, tránh trùng bài đã đăng."

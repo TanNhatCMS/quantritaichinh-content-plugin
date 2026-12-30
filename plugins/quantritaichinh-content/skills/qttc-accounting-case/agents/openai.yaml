@@ -1,0 +1,4 @@
+interface:
+  display_name: "Viết bài kế toán"
+  short_description: "Hạch toán, chứng từ và khóa sổ thực hành"
+  default_prompt: "Viết bài hướng dẫn một tình huống hạch toán thường gặp kèm chứng từ và bút toán."

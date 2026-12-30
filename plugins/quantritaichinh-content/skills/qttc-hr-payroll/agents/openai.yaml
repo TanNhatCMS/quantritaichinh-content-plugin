@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nhân sự và tiền lương"
+  short_description: "Lương, BHXH, hợp đồng lao động, thuế TNCN"
+  default_prompt: "Viết bài về lương và bảo hiểm xã hội cho doanh nghiệp nhỏ kèm checklist việc cần làm."

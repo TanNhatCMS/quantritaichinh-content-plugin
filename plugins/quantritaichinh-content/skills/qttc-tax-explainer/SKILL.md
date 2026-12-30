@@ -1,6 +1,7 @@
 ---
 name: qttc-tax-explainer
 description: Viết bài giải thích chính sách thuế Việt Nam cho quantritaichinh.vn, gồm GTGT, TNDN, TNCN, quản lý thuế, hóa đơn điện tử, hộ kinh doanh, quyết toán và hạn nộp. Dùng khi người dùng đưa một văn bản thuế, hỏi chính sách mới ảnh hưởng thế nào, hoặc yêu cầu viết bài thuế có căn cứ điều khoản, ví dụ số, bảng tình huống và checklist việc cần làm.
+license: MIT
 ---
 
 # Viết bài giải thích thuế

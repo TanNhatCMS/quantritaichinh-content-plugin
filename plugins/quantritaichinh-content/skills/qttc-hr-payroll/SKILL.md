@@ -1,6 +1,7 @@
 ---
 name: qttc-hr-payroll
 description: Viết bài tổ chức, nhân sự, tiền lương, bảo hiểm xã hội, hợp đồng lao động, thang bảng lương, thưởng phúc lợi và thuế TNCN từ tiền lương cho quantritaichinh.vn. Dùng khi người dùng yêu cầu bài nhân sự/lương, quy chế trả lương, rà soát BHXH hoặc tình huống quan hệ lao động cho doanh nghiệp nhỏ và vừa.
+license: MIT
 ---
 
 # Viết bài nhân sự và tiền lương

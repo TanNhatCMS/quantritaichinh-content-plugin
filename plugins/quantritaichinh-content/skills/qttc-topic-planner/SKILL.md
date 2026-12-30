@@ -1,6 +1,8 @@
 ---
 name: qttc-topic-planner
 description: Lên kế hoạch chủ đề và lịch đăng bài cho quantritaichinh.vn về thuế, kế toán, quản trị tài chính, nhà thầu và nhân sự. Dùng khi người dùng hỏi nên viết gì, xin danh sách chủ đề, lịch nội dung, kiểm tra trùng bài đã đăng, cào danh mục bài công khai trên quantritaichinh.vn, hoặc chọn bài tiếp theo theo mùa quyết toán và hạn nộp thuế.
+license: MIT
+compatibility: Script kiểm tra trùng bài cần Python 3 và quyền truy cập mạng tới trang công khai quantritaichinh.vn; không có script vẫn dùng được bằng công cụ duyệt web.
 ---
 
 # Lên chủ đề cho Quản Trị Tài Chính

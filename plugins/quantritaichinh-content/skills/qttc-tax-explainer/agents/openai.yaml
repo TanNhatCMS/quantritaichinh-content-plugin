@@ -1,0 +1,4 @@
+interface:
+  display_name: "Viết bài thuế"
+  short_description: "Giải thích chính sách thuế có căn cứ văn bản"
+  default_prompt: "Viết bài giải thích một chính sách thuế mới cho doanh nghiệp nhỏ, có căn cứ văn bản và checklist."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gói bài đăng Joomla"
+  short_description: "Slug, meta, CTA và HTML sạch sẵn sàng đăng"
+  default_prompt: "Gói bản nháp này thành bài sẵn sàng đăng Joomla kèm slug, meta description và CTA."

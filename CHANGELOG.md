@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 - 2026-12-30
+
+- Bổ sung `license: MIT` cho 8 skill, `compatibility` cho 3 skill có script và `agents/openai.yaml` cho từng skill.
+
 ## 0.1.5 - 2026-12-30
 
 - Thêm LICENSE MIT và khai báo `license: MIT` trong mọi manifest.
