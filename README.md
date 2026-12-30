@@ -11,14 +11,14 @@ Repo chứa plugin **Quản Trị Tài Chính** cho ChatGPT/Codex và marketplac
 
 ## Cài bằng một prompt trong Codex
 
-Dán prompt sau vào Codex desktop hoặc Codex CLI trên máy đã đăng nhập GitHub
+Dán prompt sau vào Codex desktop hoặc Codex CLI trên máy có khóa SSH GitHub
 với quyền đọc repo private này. Codex sẽ tự thêm marketplace, cài plugin và
 kiểm chứng kết quả:
 
 ```text
 Hãy cài plugin Quản Trị Tài Chính từ repo GitHub
 TanNhatCMS/quantritaichinh-content-plugin. Chạy lần lượt:
-1. codex plugin marketplace add TanNhatCMS/quantritaichinh-content-plugin --ref main
+1. codex plugin marketplace add git@github.com:TanNhatCMS/quantritaichinh-content-plugin.git --ref main
 2. codex plugin add quantritaichinh-content@quantritaichinh
 3. codex plugin list --marketplace quantritaichinh --json
 Chỉ báo đã cài xong khi kết quả bước 3 cho thấy plugin installed=true và
