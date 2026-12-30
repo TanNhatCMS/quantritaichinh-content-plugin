@@ -98,7 +98,7 @@ codex plugin marketplace add /duong/dan/quantritaichinh-content-plugin
 
 ### Cách 2: tải ZIP skills-only
 
-Dùng tệp `quantritaichinh-content-0.1.3.zip` đi kèm bản phát hành và tải lên
+Dùng tệp `quantritaichinh-content-0.1.4.zip` đi kèm bản phát hành và tải lên
 theo luồng tạo plugin/skills-only mà tài khoản ChatGPT của bạn hỗ trợ. ZIP chứa
 một thư mục plugin với `plugin.json` ở gốc, bản tương thích
 `.codex-plugin/plugin.json` và thư mục `skills/`.

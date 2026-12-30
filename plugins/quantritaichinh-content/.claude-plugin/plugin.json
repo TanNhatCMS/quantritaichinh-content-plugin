@@ -1,0 +1,21 @@
+{
+  "name": "quantritaichinh-content",
+  "displayName": "Quản Trị Tài Chính",
+  "version": "0.1.4",
+  "description": "Bộ skill viết bài chuyên môn gốc cho quantritaichinh.vn về thuế, kế toán, quản trị tài chính, nhà thầu và nhân sự, có kiểm chứng nguồn chính thức và công cụ thu thập dữ liệu công khai.",
+  "author": {
+    "name": "Quản Trị Tài Chính",
+    "url": "https://quantritaichinh.vn"
+  },
+  "homepage": "https://quantritaichinh.vn",
+  "repository": "https://github.com/phu-nam-hai-jsco/quantritaichinh-content-plugin",
+  "keywords": [
+    "quantritaichinh",
+    "thuế",
+    "kế toán",
+    "quản trị tài chính",
+    "nhân sự",
+    "joomla",
+    "viết bài"
+  ]
+}

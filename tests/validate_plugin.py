@@ -73,6 +73,34 @@ def main() -> int:
     if len(entries) != 1 or entries[0].get("source", {}).get("path") != "./plugins/quantritaichinh-content":
         errors.append("Marketplace không trỏ đúng thư mục plugin")
 
+    # Đa client: Claude Code, GitHub Copilot, Antigravity (AGY)
+    claude_manifest = load_json(PLUGIN / ".claude-plugin" / "plugin.json")
+    agy_manifest = load_json(PLUGIN / ".antigravity-plugin" / "plugin.json")
+    for label, manifest in [("Claude", claude_manifest), ("AGY", agy_manifest)]:
+        if manifest.get("name") != root_manifest.get("name"):
+            errors.append(f"Manifest {label} không khớp name")
+        if manifest.get("version") != root_manifest.get("version"):
+            errors.append(f"Manifest {label} không khớp version")
+    if agy_manifest.get("$schema") != "https://antigravity.google/schemas/v1/plugin.json":
+        errors.append("Manifest AGY phải khai báo schema Antigravity")
+    if not (PLUGIN / agy_manifest.get("logo", "")).exists():
+        errors.append("Manifest AGY trỏ logo không tồn tại")
+    for label, catalog_path in [
+        ("Claude", ROOT / ".claude-plugin" / "marketplace.json"),
+        ("Copilot", ROOT / ".github" / "plugin" / "marketplace.json"),
+    ]:
+        catalog = load_json(catalog_path)
+        if catalog.get("name") != "quantritaichinh" or not catalog.get("owner", {}).get("name"):
+            errors.append(f"Marketplace {label} thiếu name/owner hợp lệ")
+        catalog_entries = catalog.get("plugins", [])
+        if (
+            len(catalog_entries) != 1
+            or catalog_entries[0].get("name") != root_manifest.get("name")
+            or catalog_entries[0].get("source") != "./plugins/quantritaichinh-content"
+            or catalog_entries[0].get("version") != root_manifest.get("version")
+        ):
+            errors.append(f"Marketplace {label} không khớp plugin/version/source")
+
     skill_dirs = {p.name for p in (PLUGIN / "skills").iterdir() if p.is_dir()}
     if skill_dirs != EXPECTED_SKILLS:
         errors.append(f"Danh sách skill không khớp: {sorted(skill_dirs)}")

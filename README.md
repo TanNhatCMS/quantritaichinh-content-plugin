@@ -33,3 +33,39 @@ python3 tests/package_plugin.py
 ```
 
 Tệp ZIP được tạo trong `dist/`.
+
+## Cài trên Claude Code, Copilot và Antigravity (AGY)
+
+Repo là marketplace đa client: Codex đọc `.agents/plugins/marketplace.json`,
+Claude Code đọc `.claude-plugin/marketplace.json`, GitHub Copilot đọc
+`.github/plugin/marketplace.json`. Plugin dùng chung `plugin.json` chuẩn
+Agent Plugins 1.0 và `skills/`, kèm manifest riêng
+`.codex-plugin/plugin.json`, `.claude-plugin/plugin.json` và
+`.antigravity-plugin/plugin.json`.
+
+Claude Code:
+
+```bash
+claude plugin marketplace add phu-nam-hai-jsco/quantritaichinh-content-plugin
+claude plugin install quantritaichinh-content@quantritaichinh
+```
+
+GitHub Copilot CLI:
+
+```bash
+copilot plugin marketplace add phu-nam-hai-jsco/quantritaichinh-content-plugin
+```
+
+Sau đó mở Copilot CLI và cài `quantritaichinh-content@quantritaichinh` trong
+trình quản lý plugin (`/plugin`). Trong VS Code, thêm repo này vào
+`chat.plugins.marketplaces` rồi cài từ Agent Customizations > Plugins.
+
+Antigravity (AGY): clone repo rồi cài thư mục plugin, hoặc đặt thư mục
+`plugins/quantritaichinh-content/` vào `.agents/plugins/` của workspace hay
+`~/.gemini/config/plugins/` để dùng toàn cục:
+
+```bash
+agy plugin validate --strict ./plugins/quantritaichinh-content
+agy plugin install ./plugins/quantritaichinh-content
+agy plugin list
+```
