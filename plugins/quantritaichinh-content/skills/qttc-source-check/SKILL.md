@@ -2,7 +2,7 @@
 name: qttc-source-check
 description: Thu thập, cào và kiểm chứng dữ liệu công khai cho bài viết quantritaichinh.vn từ văn bản pháp luật, cơ quan nhà nước và trang chính thức. Dùng khi người dùng yêu cầu tìm nguồn, cào data, tải văn bản, lập sổ nguồn, kiểm tra số hiệu văn bản/điều khoản/hạn nộp/mức phạt, hoặc rà soát một bản nháp trước khi đăng.
 license: MIT
-compatibility: Script tải nguồn cần Python 3 và quyền truy cập mạng tới trang công khai; không có script vẫn dùng được bằng công cụ duyệt web.
+compatibility: Script tải nguồn cần Python 3 hoặc Node.js 18+ và quyền truy cập mạng tới trang công khai; không có script vẫn dùng được bằng công cụ duyệt web.
 ---
 
 # Thu thập và kiểm chứng nguồn
@@ -29,7 +29,7 @@ compatibility: Script tải nguồn cần Python 3 và quyền truy cập mạng
 1. Lập danh sách khẳng định cần kiểm chứng: số hiệu, điều/khoản, hiệu lực, hạn
    nộp, ngưỡng, thuế suất, biểu mẫu, mức phạt và điều khoản chuyển tiếp.
 2. Tìm văn bản gốc. Nếu môi trường chạy được script và URL công khai rõ ràng,
-   dùng `scripts/fetch_source.py` để tải một trang/tệp, trích tiêu đề, văn bản,
+   dùng `scripts/fetch_source.py` (Python) hoặc `scripts/fetch_source.mjs` (Node.js 18+), hay launcher `scripts/fetch_source.sh` / `scripts/fetch_source.ps1` / `scripts/fetch_source.cmd` tự chọn runtime để tải một trang/tệp, trích tiêu đề, văn bản,
    siêu dữ liệu và mã băm SHA-256 phục vụ đối chiếu. Script kiểm tra robots.txt
    đối với HTML, giới hạn dung lượng và không thực thi JavaScript.
 3. Đối chiếu từng khẳng định với đoạn nguồn tương ứng. Ghi trạng thái: đã kiểm
@@ -42,7 +42,7 @@ compatibility: Script tải nguồn cần Python 3 và quyền truy cập mạng
 ## Công cụ đi kèm
 
 ```bash
-python3 scripts/fetch_source.py "https://example.gov.vn/van-ban" --output-dir sources --max-bytes 5000000
+./scripts/fetch_source.sh "https://example.gov.vn/van-ban" --output-dir sources --max-bytes 5000000
 ```
 
 Script chỉ tải URL người dùng hoặc quy trình nghiên cứu đã xác định. Không dùng

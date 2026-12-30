@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -177,6 +179,19 @@ def main() -> int:
             compile(script.read_text(encoding="utf-8"), str(script), "exec")
         except SyntaxError as exc:
             errors.append(f"Lỗi cú pháp {script}: {exc}")
+
+    # Bản Node.js và launcher đa nền tảng cho mỗi script Python
+    for script in PLUGIN.rglob("scripts/*.py"):
+        for suffix in [".mjs", ".sh", ".ps1", ".cmd"]:
+            sibling = script.with_suffix(suffix)
+            if not sibling.exists():
+                errors.append(f"Thiếu {sibling.relative_to(PLUGIN)}")
+    node = shutil.which("node")
+    if node:
+        for script in PLUGIN.rglob("scripts/*.mjs"):
+            check = subprocess.run([node, "--check", str(script)], capture_output=True, text=True)
+            if check.returncode != 0:
+                errors.append(f"Lỗi cú pháp Node {script}: {check.stderr.strip()}")
 
     result = {
         "ok": not errors,

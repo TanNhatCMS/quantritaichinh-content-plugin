@@ -25,12 +25,12 @@ tình huống, ví dụ số, checklist, FAQ khi cần và một CTA dịch vụ
 
 ## Tools hỗ trợ cào dữ liệu
 
-Plugin có ba script Python dùng thư viện chuẩn, không cần cài thêm gói:
+Plugin có ba script, mỗi script có bản Python (`.py`) và bản Node.js 18+ (`.mjs`) cùng giao diện CLI, chỉ dùng thư viện chuẩn, không cần cài thêm gói. Launcher `.sh` (macOS/Linux), `.ps1` và `.cmd` (Windows) tự dò Python 3 trước, không có thì dùng Node:
 
 1. Cào danh mục bài công khai để kiểm tra trùng chủ đề:
 
    ```bash
-   python3 skills/qttc-topic-planner/scripts/site_inventory.py \
+   ./skills/qttc-topic-planner/scripts/site_inventory.sh \
      --start-url https://quantritaichinh.vn \
      --max-pages 80 --delay 1.0 --output inventory.csv
    ```
@@ -38,7 +38,7 @@ Plugin có ba script Python dùng thư viện chuẩn, không cần cài thêm g
 2. Tải một nguồn công khai và lưu siêu dữ liệu kiểm chứng:
 
    ```bash
-   python3 skills/qttc-source-check/scripts/fetch_source.py \
+   ./skills/qttc-source-check/scripts/fetch_source.sh \
      "https://example.gov.vn/van-ban" \
      --output-dir sources --max-bytes 5000000
    ```
@@ -46,7 +46,7 @@ Plugin có ba script Python dùng thư viện chuẩn, không cần cài thêm g
 3. Kiểm tra hình thức bản nháp Markdown:
 
    ```bash
-   python3 skills/qttc-joomla-publisher/scripts/validate_article.py bai-viet.md
+   ./skills/qttc-joomla-publisher/scripts/validate_article.sh bai-viet.md
    ```
 
 Giới hạn an toàn: chỉ dữ liệu công khai; tôn trọng robots.txt; giới hạn số

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.9 - 2026-12-30
+
+- Thêm bản Node.js 18+ (`.mjs`) cho ba script và launcher đa nền tảng `.sh`/`.ps1`/`.cmd` tự chọn Python 3 hoặc Node.
+
 ## 0.1.8 - 2026-12-30
 
 - README có hướng dẫn cài bằng CLI và prompt copy-dán cho agent tự cài trên app desktop của Codex, Claude, Copilot và AGY.

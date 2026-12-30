@@ -2,7 +2,7 @@
 name: qttc-joomla-publisher
 description: Chuẩn bị bài viết quantritaichinh.vn sẵn sàng đăng Joomla, gồm tiêu đề, slug, meta description, chuyên mục, thẻ, link nội bộ, ảnh đại diện, CTA, HTML sạch và kiểm tra trước đăng. Dùng khi người dùng yêu cầu xuất bản nháp để đăng, chuyển Markdown thành HTML Joomla, rà soát SEO biên tập hoặc kiểm tra bài đã viết.
 license: MIT
-compatibility: Script kiểm tra bản nháp cần Python 3; không có script vẫn kiểm tra thủ công theo checklist trong skill.
+compatibility: Script kiểm tra bản nháp cần Python 3 hoặc Node.js 18+; không có script vẫn kiểm tra thủ công theo checklist trong skill.
 ---
 
 # Chuẩn bị bài đăng Joomla
@@ -30,7 +30,7 @@ và chưa cấp quyền truy cập phù hợp.
    em, a. Không chèn script, iframe lạ, style nội tuyến không cần thiết hoặc
    liên kết ẩn.
 7. Nếu có tệp Markdown và môi trường chạy được script, chạy
-   `scripts/validate_article.py` để kiểm tra siêu dữ liệu, độ dài, tiêu đề mục,
+   `scripts/validate_article.py` (Python) hoặc `scripts/validate_article.mjs` (Node.js 18+), hay launcher `scripts/validate_article.sh` / `scripts/validate_article.ps1` / `scripts/validate_article.cmd` tự chọn runtime để kiểm tra siêu dữ liệu, độ dài, tiêu đề mục,
    CTA, disclaimer và cụm từ rủi ro. Kết quả script là kiểm tra hình thức,
    không thay thế kiểm chứng pháp lý.
 

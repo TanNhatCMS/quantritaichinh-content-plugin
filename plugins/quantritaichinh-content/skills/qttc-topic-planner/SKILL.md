@@ -2,7 +2,7 @@
 name: qttc-topic-planner
 description: Lên kế hoạch chủ đề và lịch đăng bài cho quantritaichinh.vn về thuế, kế toán, quản trị tài chính, nhà thầu và nhân sự. Dùng khi người dùng hỏi nên viết gì, xin danh sách chủ đề, lịch nội dung, kiểm tra trùng bài đã đăng, cào danh mục bài công khai trên quantritaichinh.vn, hoặc chọn bài tiếp theo theo mùa quyết toán và hạn nộp thuế.
 license: MIT
-compatibility: Script kiểm tra trùng bài cần Python 3 và quyền truy cập mạng tới trang công khai quantritaichinh.vn; không có script vẫn dùng được bằng công cụ duyệt web.
+compatibility: Script kiểm tra trùng bài cần Python 3 hoặc Node.js 18+ và quyền truy cập mạng tới trang công khai quantritaichinh.vn; không có script vẫn dùng được bằng công cụ duyệt web.
 ---
 
 # Lên chủ đề cho Quản Trị Tài Chính
@@ -19,7 +19,7 @@ hiện tại, văn bản mới và bài đã đăng.
 2. Kiểm tra trùng lặp trước khi đề xuất:
    - Ưu tiên danh sách bài người dùng cung cấp hoặc dữ liệu quản trị site.
    - Nếu cần dữ liệu công khai hiện tại và môi trường có quyền chạy script,
-     dùng `scripts/site_inventory.py` để thu thập URL, tiêu đề và ngày hiển thị
+     dùng `scripts/site_inventory.py` (Python) hoặc `scripts/site_inventory.mjs` (Node.js 18+), hay launcher `scripts/site_inventory.sh` / `scripts/site_inventory.ps1` / `scripts/site_inventory.cmd` tự chọn runtime để thu thập URL, tiêu đề và ngày hiển thị
      từ các trang công khai cùng tên miền. Script tôn trọng robots.txt, giới
      hạn số trang và khoảng chờ; không đăng nhập, không vượt captcha/paywall.
    - Nếu không chạy được script, tìm kiếm công khai trên quantritaichinh.vn và
@@ -43,7 +43,7 @@ lý do. Nếu dữ liệu bài cũ chưa đủ để kết luận trùng lặp, 
 ## Công cụ đi kèm
 
 ```bash
-python3 scripts/site_inventory.py --start-url https://quantritaichinh.vn --max-pages 80 --delay 1.0 --output inventory.csv
+./scripts/site_inventory.sh --start-url https://quantritaichinh.vn --max-pages 80 --delay 1.0 --output inventory.csv
 ```
 
 Chỉ chạy khi người dùng yêu cầu kiểm tra/cào dữ liệu hoặc việc kiểm tra trùng
