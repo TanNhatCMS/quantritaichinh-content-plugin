@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Validate plugin manifests, skills and bundled scripts."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / "plugins" / "quantritaichinh-content"
+EXPECTED_SKILLS = {
+    "qttc-topic-planner",
+    "qttc-tax-explainer",
+    "qttc-accounting-case",
+    "qttc-finance-manager",
+    "qttc-hr-payroll",
+    "qttc-source-check",
+    "qttc-joomla-publisher",
+}
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def main() -> int:
+    errors: list[str] = []
+    root_manifest = load_json(PLUGIN / "plugin.json")
+    codex_manifest = load_json(PLUGIN / ".codex-plugin" / "plugin.json")
+    marketplace = load_json(ROOT / ".agents" / "plugins" / "marketplace.json")
+
+    for field in ["name", "version", "description"]:
+        if root_manifest.get(field) != codex_manifest.get(field):
+            errors.append(f"Manifest không khớp trường {field}")
+    if root_manifest.get("name") != "quantritaichinh-content":
+        errors.append("Tên plugin không đúng")
+    if codex_manifest.get("skills") != "./skills/":
+        errors.append("Manifest Codex phải khai báo skills: ./skills/")
+
+    interface = root_manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
+    if len(interface.get("displayName", "")) > 30:
+        errors.append("displayName dài hơn 30 ký tự")
+    if len(interface.get("shortDescription", "")) > 30:
+        errors.append("shortDescription dài hơn 30 ký tự")
+
+    entries = marketplace.get("plugins", [])
+    if len(entries) != 1 or entries[0].get("source", {}).get("path") != "./plugins/quantritaichinh-content":
+        errors.append("Marketplace không trỏ đúng thư mục plugin")
+
+    skill_dirs = {p.name for p in (PLUGIN / "skills").iterdir() if p.is_dir()}
+    if skill_dirs != EXPECTED_SKILLS:
+        errors.append(f"Danh sách skill không khớp: {sorted(skill_dirs)}")
+
+    for skill in sorted(EXPECTED_SKILLS):
+        skill_file = PLUGIN / "skills" / skill / "SKILL.md"
+        if not skill_file.exists():
+            errors.append(f"Thiếu {skill_file}")
+            continue
+        text = skill_file.read_text(encoding="utf-8")
+        match = re.match(r"^---\nname:\s*([a-z0-9-]+)\ndescription:\s*(.+)\n---\n", text, re.S)
+        if not match:
+            errors.append(f"Frontmatter không hợp lệ: {skill}")
+            continue
+        if match.group(1) != skill:
+            errors.append(f"Tên skill không khớp thư mục: {skill}")
+        if len(match.group(2).strip()) < 80:
+            errors.append(f"Mô tả skill quá ngắn để kích hoạt đúng: {skill}")
+        if len(text.splitlines()) > 500:
+            errors.append(f"SKILL.md dài hơn 500 dòng: {skill}")
+
+    required_files = [
+        "skills/qttc-topic-planner/references/topic-backlog.md",
+        "skills/qttc-topic-planner/scripts/site_inventory.py",
+        "skills/qttc-tax-explainer/references/style-guide.md",
+        "skills/qttc-tax-explainer/references/example-a1.md",
+        "skills/qttc-source-check/references/data-collection.md",
+        "skills/qttc-source-check/references/source-ledger.md",
+        "skills/qttc-source-check/scripts/fetch_source.py",
+        "skills/qttc-joomla-publisher/assets/article-template.md",
+        "skills/qttc-joomla-publisher/scripts/validate_article.py",
+        "README.md",
+    ]
+    for relative in required_files:
+        if not (PLUGIN / relative).exists():
+            errors.append(f"Thiếu tệp bắt buộc: {relative}")
+
+    for path in PLUGIN.rglob("*"):
+        if path.is_file() and path.suffix in {".md", ".json", ".py"}:
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if re.search(r"\b(TODO|TBD|FIXME)\b", text):
+                errors.append(f"Còn dấu giữ chỗ trong {path.relative_to(PLUGIN)}")
+            if re.search(r"(?i)(api[_-]?key|password|secret)\s*[:=]\s*['\"][^'\"]+['\"]", text):
+                errors.append(f"Có dấu hiệu bí mật ghi cứng trong {path.relative_to(PLUGIN)}")
+
+    for script in PLUGIN.rglob("*.py"):
+        try:
+            compile(script.read_text(encoding="utf-8"), str(script), "exec")
+        except SyntaxError as exc:
+            errors.append(f"Lỗi cú pháp {script}: {exc}")
+
+    result = {
+        "ok": not errors,
+        "plugin": root_manifest.get("name"),
+        "version": root_manifest.get("version"),
+        "skills": sorted(skill_dirs),
+        "errors": errors,
+    }
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
