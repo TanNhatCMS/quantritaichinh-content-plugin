@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "quantritaichinh-content"
 EXPECTED_SKILLS = {
+    "qttc-setup",
     "qttc-topic-planner",
     "qttc-tax-explainer",
     "qttc-accounting-case",
@@ -39,6 +40,9 @@ def main() -> int:
         errors.append("Tên plugin không đúng")
     if codex_manifest.get("skills") != "./skills/":
         errors.append("Manifest Codex phải khai báo skills: ./skills/")
+    onboarding = root_manifest.get("extensions", {}).get("com.openai", {}).get("onboardingSkill")
+    if onboarding != "./skills/qttc-setup/SKILL.md" or codex_manifest.get("onboardingSkill") != onboarding:
+        errors.append("onboardingSkill phải trỏ tới ./skills/qttc-setup/SKILL.md ở cả hai manifest")
 
     interface = root_manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
     codex_interface = codex_manifest.get("interface", {})

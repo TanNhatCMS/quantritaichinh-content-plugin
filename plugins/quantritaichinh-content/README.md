@@ -13,6 +13,7 @@ tình huống, ví dụ số, checklist, FAQ khi cần và một CTA dịch vụ
 
 | Skill | Việc làm |
 |---|---|
+| `qttc-setup` | Thiết lập ban đầu sau khi cài, giới thiệu skill và chốt việc đầu tiên. |
 | `qttc-topic-planner` | Lên chủ đề/lịch đăng, kiểm tra trùng bài, cào danh mục bài công khai trong giới hạn. |
 | `qttc-tax-explainer` | Viết bài thuế có căn cứ điều khoản, ví dụ số, bảng tình huống và checklist. |
 | `qttc-accounting-case` | Viết bài hạch toán, chứng từ, bút toán, khóa sổ và báo cáo tài chính. |
@@ -97,7 +98,7 @@ codex plugin marketplace add /duong/dan/quantritaichinh-content-plugin
 
 ### Cách 2: tải ZIP skills-only
 
-Dùng tệp `quantritaichinh-content-0.1.2.zip` đi kèm bản phát hành và tải lên
+Dùng tệp `quantritaichinh-content-0.1.3.zip` đi kèm bản phát hành và tải lên
 theo luồng tạo plugin/skills-only mà tài khoản ChatGPT của bạn hỗ trợ. ZIP chứa
 một thư mục plugin với `plugin.json` ở gốc, bản tương thích
 `.codex-plugin/plugin.json` và thư mục `skills/`.
