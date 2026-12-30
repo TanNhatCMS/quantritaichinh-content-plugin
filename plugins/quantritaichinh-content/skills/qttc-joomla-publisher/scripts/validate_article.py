@@ -74,7 +74,7 @@ def validate(path: Path) -> dict:
     if external_images:
         errors.append(f"Có {len(external_images)} ảnh hotlink bên ngoài; ảnh phải host trên quantritaichinh.vn")
 
-    placeholders = re.findall(r"\[(?:liệt kê|đoạn|tên văn bản|điều kiện|số liệu|kết luận)[^\]]*\]", body, re.I)
+    placeholders = re.findall(r"\[(?:liệt kê|đoạn|tên văn bản|điều kiện|số liệu|kết luận|CẦN BỔ SUNG|CẦN KIỂM TRA HIỆU LỰC|CẦN XÁC MINH)[^\]]*\]", body, re.I)
     if placeholders:
         errors.append(f"Còn {len(placeholders)} chỗ giữ chỗ chưa điền trong nội dung")
 

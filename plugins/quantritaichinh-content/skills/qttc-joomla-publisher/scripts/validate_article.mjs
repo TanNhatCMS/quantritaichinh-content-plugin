@@ -75,7 +75,7 @@ function validate(path) {
     errors.push(`Có ${externalImages.length} ảnh hotlink bên ngoài; ảnh phải host trên quantritaichinh.vn`);
   }
 
-  const placeholders = [...body.matchAll(/\[(?:liệt kê|đoạn|tên văn bản|điều kiện|số liệu|kết luận)[^\]]*\]/gi)];
+  const placeholders = [...body.matchAll(/\[(?:liệt kê|đoạn|tên văn bản|điều kiện|số liệu|kết luận|CẦN BỔ SUNG|CẦN KIỂM TRA HIỆU LỰC|CẦN XÁC MINH)[^\]]*\]/gi)];
   if (placeholders.length) {
     errors.push(`Còn ${placeholders.length} chỗ giữ chỗ chưa điền trong nội dung`);
   }

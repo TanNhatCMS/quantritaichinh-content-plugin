@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 - 2026-12-30
+
+- Thẻ chờ xác minh có kiểu `[CẦN BỔ SUNG]`, `[CẦN KIỂM TRA HIỆU LỰC]`, `[CẦN XÁC MINH]`; script kiểm tra bản nháp chặn bài còn thẻ.
+- Phân vùng dữ liệu xanh/vàng/đỏ, ẩn danh dữ liệu khách hàng và chống tiêm lệnh từ tài liệu nguồn trong skill kiểm chứng nguồn và các skill viết bài.
+- Cổng kiểm tra bốn lớp, thẩm định đối kháng và biên bản bàn giao trong quy trình biên tập; khung prompt giao việc sáu thành phần.
+- References mới cho kế toán (checklist khóa sổ), quản trị tài chính (mẫu dòng tiền 13 tuần) và nhân sự (checklist rà soát lương/bảo hiểm).
+- Evals hồi quy ba trường hợp, ca tiêm lệnh/ẩn danh và chỉ số chất lượng.
+
 ## 0.2.0 - 2026-12-30
 
 - Thêm gói Microsoft 365 Copilot Cowork (`microsoft-copilot/`, manifest Teams v1.28, 9 skill, không kèm script), PRIVACY.md, TERMS.md và script đóng gói `tests/package_m365.py`.

@@ -167,6 +167,10 @@ def main() -> int:
         "skills/qttc-source-check/scripts/fetch_source.py",
         "skills/qttc-joomla-publisher/assets/article-template.md",
         "skills/qttc-joomla-publisher/scripts/validate_article.py",
+        "skills/qttc-accounting-case/references/closing-checklist.md",
+        "skills/qttc-finance-manager/references/cashflow-template.md",
+        "skills/qttc-hr-payroll/references/payroll-review-checklist.md",
+        "skills/qttc-editorial-workflow/references/prompt-template.md",
         "README.md",
     ]
     for relative in required_files:

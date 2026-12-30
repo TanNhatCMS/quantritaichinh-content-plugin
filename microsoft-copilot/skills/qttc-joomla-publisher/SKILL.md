@@ -31,8 +31,9 @@ và chưa cấp quyền truy cập phù hợp.
    liên kết ẩn.
 7. Nếu có tệp Markdown và môi trường chạy được script, chạy
    `scripts/validate_article.py` (Python) hoặc `scripts/validate_article.mjs` (Node.js 18+), hay launcher `scripts/validate_article.sh` / `scripts/validate_article.ps1` / `scripts/validate_article.cmd` tự chọn runtime để kiểm tra siêu dữ liệu, độ dài, tiêu đề mục,
-   CTA, disclaimer và cụm từ rủi ro. Kết quả script là kiểm tra hình thức,
-   không thay thế kiểm chứng pháp lý.
+   CTA, disclaimer và cụm từ rủi ro. Script chặn bản nháp còn thẻ
+   `[CẦN BỔ SUNG]`, `[CẦN KIỂM TRA HIỆU LỰC]` hoặc `[CẦN XÁC MINH]`. Kết quả
+   script là kiểm tra hình thức, không thay thế kiểm chứng pháp lý.
 
 ## Đầu ra
 
