@@ -221,6 +221,18 @@ def main() -> int:
         if (m365 / "skills" / skill / "scripts").exists():
             errors.append(f"Gói M365 không được kèm scripts: {skill}")
 
+    # Tài liệu hướng dẫn sử dụng và liên kết từ README
+    guide = ROOT / "docs" / "HUONG-DAN-SU-DUNG.md"
+    guide_copy = PLUGIN / "HUONG-DAN-SU-DUNG.md"
+    if not guide.exists():
+        errors.append("Thiếu docs/HUONG-DAN-SU-DUNG.md")
+    elif not guide_copy.exists() or guide_copy.read_bytes() != guide.read_bytes():
+        errors.append("Bản sao HUONG-DAN-SU-DUNG.md trong gói plugin không khớp bản gốc")
+    if "docs/HUONG-DAN-SU-DUNG.md" not in (ROOT / "README.md").read_text(encoding="utf-8"):
+        errors.append("README gốc chưa liên kết docs/HUONG-DAN-SU-DUNG.md")
+    if "HUONG-DAN-SU-DUNG.md" not in (PLUGIN / "README.md").read_text(encoding="utf-8"):
+        errors.append("README plugin chưa liên kết HUONG-DAN-SU-DUNG.md")
+
     node = shutil.which("node")
     if node:
         for script in PLUGIN.rglob("scripts/*.mjs"):

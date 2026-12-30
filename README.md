@@ -5,7 +5,8 @@ Repo chứa plugin **Quản Trị Tài Chính** cho ChatGPT/Codex và marketplac
 
 - Plugin: `plugins/quantritaichinh-content/`
 - Marketplace local: `.agents/plugins/marketplace.json`
-- Hướng dẫn sử dụng: `plugins/quantritaichinh-content/README.md`
+- **Hướng dẫn sử dụng đầy đủ: [docs/HUONG-DAN-SU-DUNG.md](docs/HUONG-DAN-SU-DUNG.md)**
+- README plugin: `plugins/quantritaichinh-content/README.md`
 - Kiểm thử cấu trúc: `python3 tests/validate_plugin.py`
 - Prompt đánh giá thủ công: `evals/prompts.md`
 
@@ -138,7 +139,7 @@ Cài thử cá nhân bằng Microsoft 365 Agents Toolkit CLI:
 ```bash
 npm install -g @microsoft/m365agentstoolkit-cli
 atk auth login
-atk install --file-path ./dist/quantritaichinh-content-m365-0.2.0.zip --scope Personal
+atk install --file-path ./dist/quantritaichinh-content-m365-0.3.1.zip --scope Personal
 ```
 
 Phát hành cho tổ chức: admin tải ZIP lên Microsoft 365 admin center > Manage
@@ -152,7 +153,7 @@ máy đã đăng nhập tenant:
 Hãy cài plugin Quản Trị Tài Chính cho Microsoft 365 Copilot Cowork từ repo
 GitHub phu-nam-hai-jsco/quantritaichinh-content-plugin. Clone repo, chạy
 python3 tests/package_m365.py để tạo ZIP trong dist/, rồi chạy:
-atk install --file-path ./dist/quantritaichinh-content-m365-0.2.0.zip --scope Personal
+atk install --file-path ./dist/quantritaichinh-content-m365-0.3.1.zip --scope Personal
 Chỉ báo đã cài xong khi lệnh trả về TitleId và AppId. Nếu thiếu giấy phép
 Microsoft 365 Copilot, chưa đăng nhập tenant hoặc không có quyền, dừng và
 báo đúng lỗi.

@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "quantritaichinh-content",
   "displayName": "Quản Trị Tài Chính",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Viết bài thuế, kế toán và quản trị tài chính gốc cho quantritaichinh.vn, có kiểm chứng nguồn chính thức.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [

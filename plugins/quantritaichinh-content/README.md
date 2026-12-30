@@ -9,6 +9,9 @@ Giọng văn chuẩn lấy từ bài mẫu A1 đã duyệt ngày 30/12/2026: chu
 hành, nói thẳng, không dùng “anh/chị”, không giật tít, có căn cứ văn bản, bảng
 tình huống, ví dụ số, checklist, FAQ khi cần và một CTA dịch vụ.
 
+**Hướng dẫn sử dụng đầy đủ: [HUONG-DAN-SU-DUNG.md](HUONG-DAN-SU-DUNG.md)**
+(bản sao đi kèm gói plugin; bản gốc ở `docs/HUONG-DAN-SU-DUNG.md` trong repo).
+
 ## Skill trong plugin
 
 | Skill | Việc làm |
@@ -184,7 +187,7 @@ Cài thử cá nhân bằng Microsoft 365 Agents Toolkit CLI:
 ```bash
 npm install -g @microsoft/m365agentstoolkit-cli
 atk auth login
-atk install --file-path ./dist/quantritaichinh-content-m365-0.2.0.zip --scope Personal
+atk install --file-path ./dist/quantritaichinh-content-m365-0.3.1.zip --scope Personal
 ```
 
 Phát hành cho tổ chức: admin tải ZIP lên Microsoft 365 admin center > Manage
@@ -198,7 +201,7 @@ máy đã đăng nhập tenant:
 Hãy cài plugin Quản Trị Tài Chính cho Microsoft 365 Copilot Cowork từ repo
 GitHub phu-nam-hai-jsco/quantritaichinh-content-plugin. Clone repo, chạy
 python3 tests/package_m365.py để tạo ZIP trong dist/, rồi chạy:
-atk install --file-path ./dist/quantritaichinh-content-m365-0.2.0.zip --scope Personal
+atk install --file-path ./dist/quantritaichinh-content-m365-0.3.1.zip --scope Personal
 Chỉ báo đã cài xong khi lệnh trả về TitleId và AppId. Nếu thiếu giấy phép
 Microsoft 365 Copilot, chưa đăng nhập tenant hoặc không có quyền, dừng và
 báo đúng lỗi.

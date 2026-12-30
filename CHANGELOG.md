@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - 2026-12-30
+
+- Thêm tài liệu hướng dẫn sử dụng đầy đủ `docs/HUONG-DAN-SU-DUNG.md`, kèm bản sao trong gói plugin và liên kết từ hai README.
+
 ## 0.3.0 - 2026-12-30
 
 - Thẻ chờ xác minh có kiểu `[CẦN BỔ SUNG]`, `[CẦN KIỂM TRA HIỆU LỰC]`, `[CẦN XÁC MINH]`; script kiểm tra bản nháp chặn bài còn thẻ.

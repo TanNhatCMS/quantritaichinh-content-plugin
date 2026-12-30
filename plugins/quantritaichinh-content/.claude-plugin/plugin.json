@@ -1,7 +1,7 @@
 {
   "name": "quantritaichinh-content",
   "displayName": "Quản Trị Tài Chính",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Bộ skill viết bài chuyên môn gốc cho quantritaichinh.vn về thuế, kế toán, quản trị tài chính, nhà thầu và nhân sự, có kiểm chứng nguồn chính thức và công cụ thu thập dữ liệu công khai.",
   "author": {
     "name": "Quản Trị Tài Chính",
