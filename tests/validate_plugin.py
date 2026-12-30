@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -40,10 +41,29 @@ def main() -> int:
         errors.append("Manifest Codex phải khai báo skills: ./skills/")
 
     interface = root_manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
+    codex_interface = codex_manifest.get("interface", {})
     if len(interface.get("displayName", "")) > 30:
         errors.append("displayName dài hơn 30 ký tự")
     if len(interface.get("shortDescription", "")) > 30:
         errors.append("shortDescription dài hơn 30 ký tự")
+    for field in ["logo", "composerIcon"]:
+        if interface.get(field) != codex_interface.get(field):
+            errors.append(f"Manifest không khớp trường interface.{field}")
+        relative = interface.get(field, "")
+        if not relative.startswith("./"):
+            errors.append(f"interface.{field} phải là đường dẫn tương đối bắt đầu bằng ./")
+            continue
+        icon_path = PLUGIN / relative[2:]
+        if not icon_path.exists():
+            errors.append(f"Thiếu tệp icon: {relative}")
+            continue
+        header = icon_path.read_bytes()[:24]
+        if len(header) < 24 or header[:8] != b"\x89PNG\r\n\x1a\n":
+            errors.append(f"Icon không phải PNG hợp lệ: {relative}")
+            continue
+        width, height = struct.unpack(">II", header[16:24])
+        if width != height or width < 48:
+            errors.append(f"Icon phải vuông và tối thiểu 48x48: {relative} ({width}x{height})")
 
     entries = marketplace.get("plugins", [])
     if len(entries) != 1 or entries[0].get("source", {}).get("path") != "./plugins/quantritaichinh-content":
@@ -71,6 +91,8 @@ def main() -> int:
             errors.append(f"SKILL.md dài hơn 500 dòng: {skill}")
 
     required_files = [
+        "assets/logo.png",
+        "assets/composer-icon.png",
         "skills/qttc-topic-planner/references/topic-backlog.md",
         "skills/qttc-topic-planner/scripts/site_inventory.py",
         "skills/qttc-tax-explainer/references/style-guide.md",

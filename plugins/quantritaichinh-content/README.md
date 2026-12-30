@@ -55,6 +55,29 @@ Hướng dẫn đầy đủ nằm trong
 
 ## Cài đặt
 
+### Cách nhanh nhất: ném prompt cho Codex tự cài
+
+Dán prompt sau vào Codex desktop hoặc Codex CLI trên máy đã đăng nhập GitHub
+với quyền đọc repo private:
+
+```text
+Hãy cài plugin Quản Trị Tài Chính từ repo GitHub
+TanNhatCMS/quantritaichinh-content-plugin. Chạy lần lượt:
+1. codex plugin marketplace add TanNhatCMS/quantritaichinh-content-plugin --ref main
+2. codex plugin add quantritaichinh-content@quantritaichinh
+3. codex plugin list --marketplace quantritaichinh --json
+Chỉ báo đã cài xong khi kết quả bước 3 cho thấy plugin installed=true và
+enabled=true. Nếu lỗi xác thực GitHub hoặc không có quyền đọc repo private,
+hãy dừng và báo đúng lỗi, không tự đổi sang repo khác.
+```
+
+Prompt này chạy được vì repo đã có sẵn marketplace tại
+`.agents/plugins/marketplace.json` và plugin tại
+`plugins/quantritaichinh-content/`. Trong ChatGPT web không có shell, một
+prompt thường không tự cài plugin từ repo GitHub private được; khi đó cần
+admin workspace nhập marketplace từ GitHub, hoặc dùng Plugin Creator rồi bấm
+Install trong Plugins Directory.
+
 ### Cách 1: marketplace local trong repo này
 
 Cấu trúc repo đi kèm:
@@ -65,7 +88,7 @@ plugins/quantritaichinh-content/
 ```
 
 Mở repo bằng ChatGPT desktop/Codex, khởi động lại ứng dụng, vào Plugins Directory,
-chọn marketplace **Quản Trị Tài Chính — Local** và cài
+chọn marketplace **Quản Trị Tài Chính** và cài
 **Quản Trị Tài Chính**. Với Codex CLI, có thể thêm marketplace local bằng:
 
 ```bash
@@ -74,7 +97,7 @@ codex plugin marketplace add /duong/dan/quantritaichinh-content-plugin
 
 ### Cách 2: tải ZIP skills-only
 
-Dùng tệp `quantritaichinh-content-0.1.0.zip` đi kèm bản phát hành và tải lên
+Dùng tệp `quantritaichinh-content-0.1.1.zip` đi kèm bản phát hành và tải lên
 theo luồng tạo plugin/skills-only mà tài khoản ChatGPT của bạn hỗ trợ. ZIP chứa
 một thư mục plugin với `plugin.json` ở gốc, bản tương thích
 `.codex-plugin/plugin.json` và thư mục `skills/`.
