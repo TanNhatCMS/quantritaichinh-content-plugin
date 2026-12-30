@@ -18,6 +18,7 @@ bài lên Joomla.
    thẳng, có căn cứ văn bản, ví dụ số, checklist và một CTA dịch vụ. Không
    viết tin tức thị trường, không đăng lại hoặc diễn giải lại bài báo.
 2. Liệt kê các skill chính và việc tương ứng:
+   - `qttc-editorial-workflow`: chạy trọn gói một bài từ chủ đề tới bản nháp.
    - `qttc-topic-planner`: lên chủ đề, lịch đăng, kiểm tra trùng bài.
    - `qttc-tax-explainer`: viết bài thuế có căn cứ điều khoản.
    - `qttc-accounting-case`: viết bài hạch toán, chứng từ, khóa sổ.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7 - 2026-12-30
+
+- Thêm skill `qttc-editorial-workflow` điều phối quy trình biên tập với hai cổng kiểm tra.
+
 ## 0.1.6 - 2026-12-30
 
 - Bổ sung `license: MIT` cho 8 skill, `compatibility` cho 3 skill có script và `agents/openai.yaml` cho từng skill.

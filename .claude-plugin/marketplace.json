@@ -9,7 +9,7 @@
       "name": "quantritaichinh-content",
       "source": "./plugins/quantritaichinh-content",
       "description": "Bộ skill viết bài chuyên môn gốc cho quantritaichinh.vn về thuế, kế toán, quản trị tài chính, nhà thầu và nhân sự, có kiểm chứng nguồn chính thức và công cụ thu thập dữ liệu công khai.",
-      "version": "0.1.6"
+      "version": "0.1.7"
     }
   ]
 }

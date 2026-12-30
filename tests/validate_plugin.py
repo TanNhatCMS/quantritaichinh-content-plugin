@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "quantritaichinh-content"
 EXPECTED_SKILLS = {
     "qttc-setup",
+    "qttc-editorial-workflow",
     "qttc-topic-planner",
     "qttc-tax-explainer",
     "qttc-accounting-case",

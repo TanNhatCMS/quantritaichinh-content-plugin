@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quy trình biên tập trọn gói"
+  short_description: "Từ chủ đề tới bài sẵn sàng đăng kèm sổ nguồn"
+  default_prompt: "Chạy quy trình biên tập trọn gói cho một bài viết mới trên quantritaichinh.vn."
