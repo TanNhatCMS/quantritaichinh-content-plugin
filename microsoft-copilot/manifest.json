@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.28/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.28",
+  "version": "0.2.0",
+  "id": "e148b41b-2d0b-4cd1-bb3a-d77613017cc6",
+  "developer": {
+    "name": "Quản Trị Tài Chính",
+    "websiteUrl": "https://quantritaichinh.vn",
+    "privacyUrl": "https://github.com/phu-nam-hai-jsco/quantritaichinh-content-plugin/blob/main/PRIVACY.md",
+    "termsOfUseUrl": "https://github.com/phu-nam-hai-jsco/quantritaichinh-content-plugin/blob/main/TERMS.md"
+  },
+  "name": {
+    "short": "Quản Trị Tài Chính",
+    "full": "Quản Trị Tài Chính cho Microsoft Copilot Cowork"
+  },
+  "description": {
+    "short": "Viết bài thuế - kế toán cho quantritaichinh.vn",
+    "full": "Bộ skill viết bài chuyên môn gốc cho quantritaichinh.vn về thuế, kế toán, quản trị tài chính, nhà thầu và nhân sự, có kiểm chứng nguồn chính thức, quy trình biên tập trọn gói và bản nháp sẵn sàng đăng Joomla."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#14532D",
+  "agentSkills": [
+    {
+      "folder": "./skills/qttc-accounting-case"
+    },
+    {
+      "folder": "./skills/qttc-editorial-workflow"
+    },
+    {
+      "folder": "./skills/qttc-finance-manager"
+    },
+    {
+      "folder": "./skills/qttc-hr-payroll"
+    },
+    {
+      "folder": "./skills/qttc-joomla-publisher"
+    },
+    {
+      "folder": "./skills/qttc-setup"
+    },
+    {
+      "folder": "./skills/qttc-source-check"
+    },
+    {
+      "folder": "./skills/qttc-tax-explainer"
+    },
+    {
+      "folder": "./skills/qttc-topic-planner"
+    }
+  ]
+}

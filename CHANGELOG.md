@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 - 2026-12-30
+
+- Thêm gói Microsoft 365 Copilot Cowork (`microsoft-copilot/`, manifest Teams v1.28, 9 skill, không kèm script), PRIVACY.md, TERMS.md và script đóng gói `tests/package_m365.py`.
+
 ## 0.1.9 - 2026-12-30
 
 - Thêm bản Node.js 18+ (`.mjs`) cho ba script và launcher đa nền tảng `.sh`/`.ps1`/`.cmd` tự chọn Python 3 hoặc Node.

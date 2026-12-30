@@ -30,6 +30,13 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def png_size(path: Path) -> tuple[int, int]:
+    header = path.read_bytes()[:24]
+    if len(header) < 24 or header[:8] != b"\x89PNG\r\n\x1a\n":
+        return (0, 0)
+    return struct.unpack(">II", header[16:24])
+
+
 def main() -> int:
     errors: list[str] = []
     root_manifest = load_json(PLUGIN / "plugin.json")
@@ -186,6 +193,30 @@ def main() -> int:
             sibling = script.with_suffix(suffix)
             if not sibling.exists():
                 errors.append(f"Thiếu {sibling.relative_to(PLUGIN)}")
+    # Gói Microsoft 365 Copilot Cowork
+    m365 = ROOT / "microsoft-copilot"
+    m365_manifest = load_json(m365 / "manifest.json")
+    if m365_manifest.get("manifestVersion") != "1.28":
+        errors.append("Manifest M365 phải là manifestVersion 1.28")
+    if m365_manifest.get("version") != root_manifest.get("version"):
+        errors.append("Manifest M365 không khớp version plugin")
+    agent_skills = m365_manifest.get("agentSkills", [])
+    if {entry.get("folder") for entry in agent_skills} != {f"./skills/{s}" for s in EXPECTED_SKILLS}:
+        errors.append("Manifest M365 phải khai báo đủ 9 agentSkills")
+    for icon, size in [("color.png", (192, 192)), ("outline.png", (32, 32))]:
+        icon_path = m365 / icon
+        if not icon_path.exists():
+            errors.append(f"Thiếu icon M365 {icon}")
+        elif png_size(icon_path) != size:
+            errors.append(f"Icon M365 {icon} phải đúng {size[0]}x{size[1]}")
+    for skill in sorted(EXPECTED_SKILLS):
+        copied = m365 / "skills" / skill / "SKILL.md"
+        source = PLUGIN / "skills" / skill / "SKILL.md"
+        if not copied.exists() or copied.read_bytes() != source.read_bytes():
+            errors.append(f"Skill M365 không khớp bản gốc: {skill}")
+        if (m365 / "skills" / skill / "scripts").exists():
+            errors.append(f"Gói M365 không được kèm scripts: {skill}")
+
     node = shutil.which("node")
     if node:
         for script in PLUGIN.rglob("scripts/*.mjs"):

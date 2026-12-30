@@ -120,6 +120,44 @@ Cách thủ công trong app: đặt thư mục `plugins/quantritaichinh-content/
 `.agents/plugins/` của workspace để dùng riêng cho project, hoặc vào
 `~/.gemini/config/plugins/` để dùng toàn cục.
 
+### Microsoft Copilot (Microsoft 365 Copilot Cowork)
+
+Đây là Microsoft Copilot trong Microsoft 365, khác GitHub Copilot ở mục trên.
+Gói app M365 nằm ở `microsoft-copilot/` (manifest Teams v1.28, icon và 9
+skill), đóng gói bằng `python3 tests/package_m365.py` thành
+`dist/quantritaichinh-content-m365-<version>.zip`. Người dùng cần giấy phép
+Microsoft 365 Copilot; gói chưa được kiểm chứng trên tenant thật.
+
+Bản Cowork không kèm script vì Cowork không chạy script local: các skill vẫn
+áp dụng quy trình và hướng dẫn kiểm chứng nguồn bằng công cụ duyệt web của
+Copilot, nhưng không cào danh mục bài hay tải nguồn bằng script như bản cài
+trên máy cá nhân.
+
+Cài thử cá nhân bằng Microsoft 365 Agents Toolkit CLI:
+
+```bash
+npm install -g @microsoft/m365agentstoolkit-cli
+atk auth login
+atk install --file-path ./dist/quantritaichinh-content-m365-0.2.0.zip --scope Personal
+```
+
+Phát hành cho tổ chức: admin tải ZIP lên Microsoft 365 admin center > Manage
+apps > Upload custom app > Add agent; plugin xuất hiện trong Cowork > Sources
+& Skills > Plugins ở mục Discover.
+
+Chỉ dùng app desktop, copy prompt này dán vào agent có quyền chạy lệnh trên
+máy đã đăng nhập tenant:
+
+```text
+Hãy cài plugin Quản Trị Tài Chính cho Microsoft 365 Copilot Cowork từ repo
+GitHub phu-nam-hai-jsco/quantritaichinh-content-plugin. Clone repo, chạy
+python3 tests/package_m365.py để tạo ZIP trong dist/, rồi chạy:
+atk install --file-path ./dist/quantritaichinh-content-m365-0.2.0.zip --scope Personal
+Chỉ báo đã cài xong khi lệnh trả về TitleId và AppId. Nếu thiếu giấy phép
+Microsoft 365 Copilot, chưa đăng nhập tenant hoặc không có quyền, dừng và
+báo đúng lỗi.
+```
+
 ### Cài từ thư mục local hoặc ZIP
 
 Đã có sẵn repo trên máy thì thêm marketplace bằng đường dẫn local thay cho địa
