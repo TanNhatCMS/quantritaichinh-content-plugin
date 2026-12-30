@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 - 2026-12-30
+
+- Tài liệu hướng dẫn thêm mục ném link repo cho agent tự cài, gồm prompt cho agent có shell, ChatGPT web qua Plugin Creator và Gemini web.
+
 ## 0.3.1 - 2026-12-30
 
 - Thêm tài liệu hướng dẫn sử dụng đầy đủ `docs/HUONG-DAN-SU-DUNG.md`, kèm bản sao trong gói plugin và liên kết từ hai README.

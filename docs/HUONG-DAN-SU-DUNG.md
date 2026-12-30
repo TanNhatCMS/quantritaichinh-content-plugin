@@ -89,7 +89,53 @@ là cài xong khi lệnh kiểm chứng của client cho thấy plugin đã cài
 bật; lỗi xác thực hoặc không có quyền đọc repo thì dừng và xử lý quyền trước,
 không đổi sang repo khác.
 
-### 3.2 Chạy thiết lập lần đầu
+### 3.2 Ném link repo cho agent tự cài
+
+Cách nhanh nhất khi agent có shell hoặc công cụ quản lý plugin, ví dụ Codex,
+Claude Code, AGY hay Copilot CLI: ném link repo kèm yêu cầu cài và kiểm
+chứng.
+
+```text
+Cài plugin từ repo https://github.com/phu-nam-hai-jsco/quantritaichinh-content-plugin
+vào máy này. Đọc README của repo, làm theo mục Cài đặt dành cho client của bạn,
+chạy lệnh kiểm chứng sau khi cài và chỉ báo xong khi plugin hiện trạng thái
+đã cài và đang bật. Nếu repo private hoặc lỗi xác thực GitHub, dừng và báo
+đúng lỗi, không tự đổi sang repo khác.
+```
+
+Prompt này cài thật vì agent tự clone repo, đọc README, chạy lệnh cài của
+client đó và kiểm chứng kết quả. Điều kiện: máy có khóa SSH hoặc đăng nhập
+GitHub đủ quyền đọc repo.
+
+Trên ChatGPT web, ném link vào chat thường chỉ giúp đọc và tóm tắt repo,
+không cài vào tài khoản được. Đường gần nhất là mở chat với Plugin Creator:
+
+```text
+@plugin-creator Tạo plugin Quản Trị Tài Chính dựa trên repo
+https://github.com/phu-nam-hai-jsco/quantritaichinh-content-plugin
+Đọc thư mục plugins/quantritaichinh-content/skills trong repo, tạo plugin
+gồm đủ 9 skill qttc-* giữ nguyên tên và nội dung hướng dẫn, không thêm
+connector hay MCP. Tạo xong thì cài plugin vào tài khoản của tôi và báo
+tên plugin cùng danh sách skill đã cài để tôi kiểm tra.
+```
+
+Trên Gemini web, ném link kèm lệnh tạo skill:
+
+```text
+Đọc repo https://github.com/phu-nam-hai-jsco/quantritaichinh-content-plugin
+và tạo cho tôi các skill từ thư mục plugins/quantritaichinh-content/skills,
+mỗi thư mục qttc-* thành một skill giữ nguyên tên, mô tả và hướng dẫn trong
+SKILL.md. Tạo xong liệt kê skill đã lưu để tôi kiểm tra.
+```
+
+Hai đường web này là nhờ nền tảng dựng lại plugin hoặc skill từ nội dung repo:
+tiện, nhưng phụ thuộc repo public hoặc tài khoản đã kết nối GitHub đọc được
+repo, và bản dựng lại có thể lệch chi tiết so với repo gốc, không kèm script.
+Muốn đúng từng file thì tải ZIP plugin lên theo luồng của workspace, tải ZIP
+từng skill lên Gemini, hoặc nhờ admin workspace nhập marketplace từ GitHub một
+lần rồi đồng bộ tự động.
+
+### 3.3 Chạy thiết lập lần đầu
 
 Sau khi cài, gửi prompt:
 
