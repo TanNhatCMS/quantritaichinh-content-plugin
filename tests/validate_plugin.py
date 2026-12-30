@@ -81,6 +81,16 @@ def main() -> int:
             errors.append(f"Manifest {label} không khớp name")
         if manifest.get("version") != root_manifest.get("version"):
             errors.append(f"Manifest {label} không khớp version")
+    if not (ROOT / "LICENSE").exists():
+        errors.append("Thiếu LICENSE ở gốc repo")
+    for label, manifest in [
+        ("portable", root_manifest),
+        ("Codex", codex_manifest),
+        ("Claude", claude_manifest),
+        ("AGY", agy_manifest),
+    ]:
+        if manifest.get("license") != "MIT":
+            errors.append(f"Manifest {label} phải khai báo license MIT")
     if agy_manifest.get("$schema") != "https://antigravity.google/schemas/v1/plugin.json":
         errors.append("Manifest AGY phải khai báo schema Antigravity")
     if not (PLUGIN / agy_manifest.get("logo", "")).exists():

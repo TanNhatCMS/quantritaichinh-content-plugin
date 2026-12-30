@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 - 2026-12-30
+
+- Thêm LICENSE MIT và khai báo `license: MIT` trong mọi manifest.
+
 ## 0.1.4 - 2026-12-30
 
 - Thêm hỗ trợ Claude Code (`.claude-plugin/plugin.json`, marketplace
