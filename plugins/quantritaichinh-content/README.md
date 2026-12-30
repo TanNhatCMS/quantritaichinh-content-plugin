@@ -57,10 +57,24 @@ Hướng dẫn đầy đủ nằm trong
 
 ## Cài đặt
 
-### Cách nhanh nhất: ném prompt cho Codex tự cài
+Mỗi client có hai cách: chạy lệnh CLI, hoặc nếu chỉ dùng app desktop thì copy
+prompt dán vào agent trong app để agent tự chạy các lệnh đó. Điều kiện chung:
+máy cài đặt phải có quyền đọc repo
+`phu-nam-hai-jsco/quantritaichinh-content-plugin` trên GitHub. Agent chỉ được
+báo cài xong khi lệnh kiểm chứng cho thấy plugin đã cài và đang bật; lỗi xác
+thực hoặc không có quyền đọc repo thì dừng và báo đúng lỗi, không tự đổi repo.
 
-Dán prompt sau vào Codex desktop hoặc Codex CLI trên máy có khóa SSH GitHub
-với quyền đọc repo private:
+### Codex / ChatGPT desktop
+
+CLI:
+
+```bash
+codex plugin marketplace add git@github.com:phu-nam-hai-jsco/quantritaichinh-content-plugin.git --ref main
+codex plugin add quantritaichinh-content@quantritaichinh
+codex plugin list --marketplace quantritaichinh --json
+```
+
+Chỉ dùng app desktop, copy prompt này dán vào Codex:
 
 ```text
 Hãy cài plugin Quản Trị Tài Chính từ repo GitHub
@@ -68,46 +82,97 @@ phu-nam-hai-jsco/quantritaichinh-content-plugin. Chạy lần lượt:
 1. codex plugin marketplace add git@github.com:phu-nam-hai-jsco/quantritaichinh-content-plugin.git --ref main
 2. codex plugin add quantritaichinh-content@quantritaichinh
 3. codex plugin list --marketplace quantritaichinh --json
-Chỉ báo đã cài xong khi kết quả bước 3 cho thấy plugin installed=true và
-enabled=true. Nếu lỗi xác thực GitHub hoặc không có quyền đọc repo private,
-hãy dừng và báo đúng lỗi, không tự đổi sang repo khác.
+Chỉ báo đã cài xong khi bước 3 cho thấy installed=true và enabled=true.
+Nếu lỗi xác thực GitHub hoặc không có quyền đọc repo, dừng và báo đúng lỗi,
+không tự đổi sang repo khác.
 ```
 
-Prompt này chạy được vì repo đã có sẵn marketplace tại
-`.agents/plugins/marketplace.json` và plugin tại
-`plugins/quantritaichinh-content/`. Trong ChatGPT web không có shell, một
-prompt thường không tự cài plugin từ repo GitHub private được; khi đó cần
-admin workspace nhập marketplace từ GitHub, hoặc dùng Plugin Creator rồi bấm
-Install trong Plugins Directory.
+ChatGPT web không có shell nên prompt thường không tự cài được; cần admin
+workspace nhập marketplace từ GitHub, hoặc dùng Plugin Creator rồi bấm Install
+trong Plugins Directory.
 
-### Cách 1: marketplace local trong repo này
+### Claude Code
 
-Cấu trúc repo đi kèm:
-
-```text
-.agents/plugins/marketplace.json
-plugins/quantritaichinh-content/
-```
-
-Mở repo bằng ChatGPT desktop/Codex, khởi động lại ứng dụng, vào Plugins Directory,
-chọn marketplace **Quản Trị Tài Chính** và cài
-**Quản Trị Tài Chính**. Với Codex CLI, có thể thêm marketplace local bằng:
+CLI:
 
 ```bash
-codex plugin marketplace add /duong/dan/quantritaichinh-content-plugin
+claude plugin marketplace add phu-nam-hai-jsco/quantritaichinh-content-plugin
+claude plugin install quantritaichinh-content@quantritaichinh
+claude plugin list
 ```
 
-### Cách 2: tải ZIP skills-only
+Chỉ dùng app desktop, copy prompt này dán vào Claude:
 
-Dùng tệp `quantritaichinh-content-0.1.7.zip` đi kèm bản phát hành và tải lên
-theo luồng tạo plugin/skills-only mà tài khoản ChatGPT của bạn hỗ trợ. ZIP chứa
-một thư mục plugin với `plugin.json` ở gốc, bản tương thích
-`.codex-plugin/plugin.json` và thư mục `skills/`.
+```text
+Hãy cài plugin Quản Trị Tài Chính từ repo GitHub
+phu-nam-hai-jsco/quantritaichinh-content-plugin. Chạy lần lượt:
+1. claude plugin marketplace add phu-nam-hai-jsco/quantritaichinh-content-plugin
+2. claude plugin install quantritaichinh-content@quantritaichinh
+3. claude plugin list
+Chỉ báo đã cài xong khi bước 3 cho thấy quantritaichinh-content@quantritaichinh
+ở trạng thái enabled. Nếu lỗi xác thực GitHub hoặc không có quyền đọc repo,
+dừng và báo đúng lỗi, không tự đổi sang repo khác.
+```
 
-### Cách 3: dùng skill độc lập
+### GitHub Copilot
 
-Sao chép từng thư mục trong `skills/` vào thư mục skill cá nhân mà ứng dụng của
-bạn hỗ trợ, ví dụ `~/.agents/skills/`. Cách này không cần manifest plugin.
+CLI:
+
+```bash
+copilot plugin marketplace add phu-nam-hai-jsco/quantritaichinh-content-plugin
+```
+
+Sau đó mở Copilot CLI, gõ `/plugin` và cài
+`quantritaichinh-content@quantritaichinh` trong trình quản lý plugin.
+
+Chỉ dùng VS Code, copy prompt này dán vào Copilot Chat ở chế độ Agent:
+
+```text
+Hãy cài plugin Quản Trị Tài Chính từ repo GitHub
+phu-nam-hai-jsco/quantritaichinh-content-plugin. Chạy lệnh:
+copilot plugin marketplace add phu-nam-hai-jsco/quantritaichinh-content-plugin
+Sau đó hướng dẫn tôi mở /plugin để cài
+quantritaichinh-content@quantritaichinh, hoặc thêm repo này vào setting
+chat.plugins.marketplaces trong VS Code rồi cài từ Agent Customizations >
+Plugins. Nếu lỗi xác thực GitHub hoặc không có quyền đọc repo, dừng và báo
+đúng lỗi, không tự đổi sang repo khác.
+```
+
+### Antigravity (AGY)
+
+CLI, sau khi clone repo:
+
+```bash
+agy plugin validate --strict ./plugins/quantritaichinh-content
+agy plugin install ./plugins/quantritaichinh-content
+agy plugin list
+```
+
+Chỉ dùng app desktop, copy prompt này dán vào Antigravity:
+
+```text
+Hãy cài plugin Quản Trị Tài Chính từ repo GitHub
+phu-nam-hai-jsco/quantritaichinh-content-plugin. Clone repo về máy, rồi chạy
+lần lượt trong thư mục repo:
+1. agy plugin validate --strict ./plugins/quantritaichinh-content
+2. agy plugin install ./plugins/quantritaichinh-content
+3. agy plugin list
+Chỉ báo đã cài xong khi bước 3 liệt kê quantritaichinh-content đang bật.
+Nếu lỗi xác thực GitHub hoặc không có quyền đọc repo, dừng và báo đúng lỗi,
+không tự đổi sang repo khác.
+```
+
+Cách thủ công trong app: đặt thư mục `plugins/quantritaichinh-content/` vào
+`.agents/plugins/` của workspace để dùng riêng cho project, hoặc vào
+`~/.gemini/config/plugins/` để dùng toàn cục.
+
+### Cài từ thư mục local hoặc ZIP
+
+Đã có sẵn repo trên máy thì thêm marketplace bằng đường dẫn local thay cho địa
+chỉ GitHub, ví dụ `codex plugin marketplace add /duong/dan/repo` hoặc
+`claude plugin marketplace add /duong/dan/repo`. Tệp ZIP skills-only đóng gói
+bằng `python3 tests/package_plugin.py` vào `dist/`, tải lên theo luồng tạo
+plugin mà tài khoản của bạn hỗ trợ.
 
 ## Prompt mẫu
 

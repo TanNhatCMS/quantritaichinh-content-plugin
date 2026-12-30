@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8 - 2026-12-30
+
+- README có hướng dẫn cài bằng CLI và prompt copy-dán cho agent tự cài trên app desktop của Codex, Claude, Copilot và AGY.
+
 ## 0.1.7 - 2026-12-30
 
 - Thêm skill `qttc-editorial-workflow` điều phối quy trình biên tập với hai cổng kiểm tra.
